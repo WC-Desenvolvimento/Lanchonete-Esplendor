@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomendas de salgados e bolos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração de site de encomendas para lanchonete e confeitaria.">
+<meta property="og:type" content="website"><meta property="og:title" content="Calcule a festa e encomende em poucos toques"><meta property="og:description" content="Salgadinhos, bolos e tortas com dia e hora marcados. Site de demonstração.">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/Lanchonete-Esplendor/img/previa-link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Bolo com frutas e salgadinhos de festa"><meta property="og:url" content="https://wc-desenvolvimento.github.io/Lanchonete-Esplendor/"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ec9433"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dona Cereja">
+<link rel="icon" href="icones/192.png">
+<link rel="stylesheet" href="estilo.css?v=1">
+</head>
+<body>
+<div class="demo"><span>Demonstração</span>
+  <nav aria-label="Telas da demonstração"><a href="#inicio" data-tela="site">Site do cliente</a><a href="#painel" data-tela="painel">Tela da loja <b id="nnovos" hidden></b></a><button data-editar>Editar logo</button></nav>
+</div>
+
+<div id="fbalcao" hidden><span></span><button data-sairbalcao>Cancelar</button></div>
+
+<main id="site">
+  <header class="topo" id="topo">
+    <div class="hero onda">
+      <div class="herotxt">
+        <p class="marca" data-nome></p>
+        <h1>Do cento de coxinha ao bolo da festa</h1>
+        <p>Escolha os sabores, marque o dia e a hora e retire tudo pronto.</p>
+        <div class="acoes"><button class="bt" data-festa>Calcular minha festa</button><a class="bt2" href="#cardapio" data-rola>Ver o cardápio</a><button class="bt2" data-instala hidden>Instalar o app</button></div>
+        <p class="aberto" id="aberto"></p>
+        <p class="peq">Site de demonstração, não atende pedidos reais.</p>
+      </div>
+      <div class="rendas" aria-hidden="true">
+        <div class="renda r1"><video src="video/bolo.mp4" poster="video/bolo.webp" autoplay muted loop playsinline></video></div>
+        <div class="renda r2"><img src="img/coxinha.webp" alt=""></div>
+        <div class="renda r3"><img src="img/docinhosal.webp" alt=""></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="festa" class="onda" aria-labelledby="tfesta">
+    <h2 id="tfesta">Quantos vão para a festa?</h2>
+    <p>Diga quantas pessoas são e veja a quantidade certa, os sabores e o preço.</p>
+    <div id="fcalc"></div>
+  </section>
+
+  <section id="cardapio" aria-labelledby="tcard">
+    <h2 id="tcard">Cardápio</h2>
+    <div class="barra">
+      <div class="cats" id="cats" role="tablist" aria-label="Categorias"></div>
+      <input id="busca" type="search" placeholder="Buscar salgado, bolo ou sabor" aria-label="Buscar salgado, bolo ou sabor" autocomplete="off">
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <p class="conta" id="conta" aria-live="polite"></p>
+    <div class="grade" id="grade"></div>
+    <button class="bt2 mais" id="mais" hidden></button>
+  </section>
+
+  <footer>
+    <p class="marca" data-nome></p>
+    <p id="rodape"></p>
+    <div><button class="bt2" data-instala hidden>Instalar o app</button></div>
+    <p class="peq">Imagens ilustrativas. Nome, horário e antecedência são de exemplo. Sabores e preços precisam ser confirmados pela loja. Bolos, tortas e sobremesas são vendidos por quilo: o valor final depende do peso.</p>
+  </footer>
+
+  <nav class="baixo" aria-label="Atalhos">
+    <a href="#topo" data-rola>Início</a><a href="#cardapio" data-rola>Cardápio</a><button data-pedidos>Meus pedidos</button><button class="sac" data-sacola>Sacola <b id="nsac"></b></button>
+  </nav>
+</main>
+
+<main id="painel" hidden>
+  <header class="ptopo">
+    <div><h1>Encomendas</h1><p id="presumo"></p></div>
+    <div class="acoes"><button class="bt2" id="pausa" aria-pressed="false">Pausar pedidos</button><button class="bt2" id="som" aria-pressed="false">Ligar o som</button><button class="bt2" id="exemplo">Criar pedido de exemplo</button></div>
+  </header>
+  <div class="cats pab" id="pab" role="tablist" aria-label="Seções do painel"></div>
+  <div id="pcorpo"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dtit"><div id="dcorpo"></div></dialog>
+<div id="papel" aria-hidden="true"></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="cardapio.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
