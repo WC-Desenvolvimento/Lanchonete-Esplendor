@@ -127,7 +127,7 @@ const curto = n => { const c = n.replace(/^(lanchonete|confeitaria|padaria)\s+/i
 const urlDe = f => new URL(f, document.baseURI).href;
 async function icone(l, t, k) { // k = tamanho da logo dentro do ícone; o fundo é a própria logo, desfocada
   const i = new Image(); i.src = l; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = t; const g = c.getContext('2d'), des = (n, cobre) => { const e = (cobre ? Math.max : Math.min)(n / i.naturalWidth, n / i.naturalHeight), a = i.naturalWidth * e, b = i.naturalHeight * e; g.drawImage(i, (t - a) / 2, (t - b) / 2, a, b); };
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, t, t); if (k < 1) { g.filter = `blur(${t / 18}px)`; des(t * 1.2, true); g.filter = 'none'; } g.imageSmoothingQuality = 'high'; des(t * k); return c;
+  g.fillStyle = '#ec9433'; g.fillRect(0, 0, t, t); g.imageSmoothingQuality = 'high'; des(t * k); return c;
 }
 const blobDe = c => new Promise(k => c.toBlob(k, 'image/png'));
 let marcaFeita = '', filaMarca = Promise.resolve();
@@ -403,7 +403,7 @@ function editaLogo() {
 }
 async function trocaLogo(f) { // reduz a imagem para caber no banco e abrir rápido
   const u = URL.createObjectURL(f), i = new Image();
-  try { i.src = u; await i.decode(); const k = Math.min(1, 512 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k)); const g = c.getContext('2d'); g.drawImage(i, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', .85); if (d.length > 190000) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', .8); } cfg = { ...cfg, logo: d }; guardaLoja(); prevLogo(); avisa('Logo colocado no site'); }
+  try { i.src = u; await i.decode(); const k = Math.min(1, 512 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k)); const g = c.getContext('2d'); g.drawImage(i, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', .85); if (d.length > 190000) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#ec9433'; g.fillRect(0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', .8); } cfg = { ...cfg, logo: d }; guardaLoja(); prevLogo(); avisa('Logo colocado no site'); }
   catch { avisa('Não consegui abrir essa imagem. Tente uma foto JPG ou PNG.'); } finally { URL.revokeObjectURL(u); }
 }
 function copia() { if ($('#bkp')) return; $('#pcorpo').innerHTML = `<div class="caixa" id="bkp"><h2>Backup</h2><p>Guarde os clientes, os pedidos, os preços e os dados da loja em um arquivo. Ele abre em qualquer aparelho com este sistema.</p><div class="acoes"><button class="bt" data-exp>Baixar backup</button><label class="bt2" style="cursor:pointer">Abrir backup<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div></div><div class="caixa"><h2>Preparar a apresentação</h2><p>Crie clientes e pedidos inventados para mostrar o histórico cheio, ou apague tudo para começar de novo. Preços e dados da loja continuam.</p><div class="acoes"><button class="bt2" data-povoa>Criar histórico de exemplo</button><button class="bt2" data-zera>Apagar clientes e pedidos</button></div></div>`; }
